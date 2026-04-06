@@ -42,37 +42,42 @@
                     </ScrollView>
                 </Grid>
             </Frame>
-            <Frame
-                Grid.Row="2"
-                MaximumHeightRequest="380"
-                HorizontalOptions="FillAndExpand">
-                <VerticalStackLayout Spacing ="5">
-                    <Label Text="Prompt:"
-                           FontSize="10"/>
-                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
-                        <Editor
-                            x:Name="promptEditor"
-                            HorizontalOptions="FillAndExpand"
-                            Grid.Row="0"
-                            Grid.Column="0"
-                            MaximumHeightRequest="280"
-                            />
-                        <Button
-                            x:Name="goBtn"
-                            Text="Go"
-                            MinimumHeightRequest="50"
-                            MaximumWidthRequest="50"
-                            Grid.Row="0"
-                            Grid.Column="1"
-                            Pressed="goBtn_Pressed"
-                            IsEnabled="False"
-                            />
+        <Frame Grid.Row="2" 
+       Padding="10"
+       MinimumHeightRequest="200" 
+       HorizontalOptions="FillAndExpand">
 
-                    </Grid>
-                </VerticalStackLayout>
+            <Grid ColumnDefinitions="*,Auto" 
+          RowDefinitions="Auto,*" 
+          ColumnSpacing="10">
 
-            </Frame>
-        </Grid>
+                <Label Text="Prompt:"
+               FontSize="10"
+               Grid.Row="0"
+               Grid.Column="0"/>
+
+                <ScrollView Grid.Row="1"
+                    Grid.Column="0"
+                    HeightRequest="150"
+                    VerticalScrollBarVisibility="Always">
+
+                    <Editor x:Name="promptEditor"
+                    AutoSize="TextChanges"
+                    Placeholder="Enter text..."
+                    VerticalOptions="Fill" />
+                </ScrollView>
+
+                <Button x:Name="goBtn"
+                Text="Go"
+                Grid.Row="1"
+                Grid.Column="1"
+                VerticalOptions="End"
+                Margin="0,0,0,5"
+                Pressed="goBtn_Pressed"
+                IsEnabled="False" />
+            </Grid>
+        </Frame>
+    </Grid>
 
 
 </ContentPage>
