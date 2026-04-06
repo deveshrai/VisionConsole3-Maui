@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="VisionConsole3.MainPage"
+             Loaded="ContentPage_Loaded">
+
+  
+        <Grid RowDefinitions="Auto, *, Auto" 
+              Padding="30"
+              RowSpacing="10">
+
+            <Frame Padding="20"
+                   Grid.Row="0"
+                   MaximumHeightRequest="100"
+                   MinimumWidthRequest="576">
+                <VerticalStackLayout>
+                    <Label
+                        Text="Model 3.5 NPU/GPU Performance Test"
+                        FontSize="32" />
+                    <Label
+                        x:Name="readyLabel"
+                        Text="AI Engine not yet ready!" 
+                        TextColor="Red"
+                        FontSize="11"
+                       />
+                </VerticalStackLayout>
+            </Frame>
+            <Frame 
+                   Padding="10"
+                   Grid.Row="1">
+                <Grid RowDefinitions="Auto, *">
+                    <Label 
+                        Text="Response:"
+                        FontSize="10"
+                        Grid.Row="0"/>
+                    <ScrollView Grid.Row="1"
+                                VerticalScrollBarVisibility="Always">
+                        <Label
+                            x:Name="responseLabel"
+                            Text="..." 
+                            FontSize="Body" />
+                    </ScrollView>
+                </Grid>
+            </Frame>
+            <Frame
+                Grid.Row="2"
+                MaximumHeightRequest="380"
+                HorizontalOptions="FillAndExpand">
+                <VerticalStackLayout Spacing ="5">
+                    <Label Text="Prompt:"
+                           FontSize="10"/>
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                        <Editor
+                            x:Name="promptEditor"
+                            HorizontalOptions="FillAndExpand"
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            MaximumHeightRequest="280"
+                            />
+                        <Button
+                            x:Name="goBtn"
+                            Text="Go"
+                            MinimumHeightRequest="50"
+                            MaximumWidthRequest="50"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Pressed="goBtn_Pressed"
+                            IsEnabled="False"
+                            />
+
+                    </Grid>
+                </VerticalStackLayout>
+
+            </Frame>
+        </Grid>
+
+
+</ContentPage>
